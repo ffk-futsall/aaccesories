@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Aaccesories: fatrolla telefoni, powerbanka, Airpods dhe aksesorë stili.">
+<meta name="theme-color" content="#2A1D22">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)} body{margin:0}</style>
+<title>Aaccesories</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..500&family=Jost:wght@300;400;500;600&display=swap">
+<style>
+/* Layout: plum hero with photo collage, filter chips, four editorial category sections with 3:4 product tiles */
+:root{
+  --bg:#F7F1EB; --surface:#FFFFFF; --ink:#2A1D22; --muted:#7A6A6E; --line:#E4D7CD;
+  --accent:#B0606B; --accent-ink:#FFFFFF; --bronze:#9A7B5B;
+  --hero-bg:#2A1D22; --hero-ink:#F6EBE4; --hero-muted:#C9B4B2;
+  --display:"Bodoni Moda","Didot","Times New Roman",serif;
+  --body:"Jost","Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg:#1A1315;--surface:#251B1E;--ink:#F4E9E3;--muted:#B5A29F;--line:#3A2C30;--accent:#D98791;--accent-ink:#2A1D22;--bronze:#C9A57C;--hero-bg:#120D0F;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#1A1315;--surface:#251B1E;--ink:#F4E9E3;--muted:#B5A29F;--line:#3A2C30;--accent:#D98791;--accent-ink:#2A1D22;--bronze:#C9A57C;--hero-bg:#120D0F;color-scheme:dark}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button{touch-action:manipulation}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;margin:0}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1240px;margin-inline:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+
+/* hero */
+.hero{background:var(--hero-bg);color:var(--hero-ink);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);overflow:hidden}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:22px}
+.logo{font-family:var(--display);font-size:1.45rem;letter-spacing:.02em;text-decoration:none;font-weight:500}
+.nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+.nav a{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--hero-muted);transition:color .2s}
+.nav a:hover,.nav a:focus-visible{color:var(--hero-ink)}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;padding-block:44px 76px}
+.eyebrow{font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:var(--hero-muted);margin:0 0 22px}
+.hero h1{font-family:var(--display);font-weight:400;font-size:clamp(3.1rem,8.4vw,6.6rem);line-height:.95;letter-spacing:-.02em;margin:0 0 26px;text-wrap:balance}
+.hero h1 em{font-style:italic;color:#E9A9B1}
+.lede{max-width:44ch;color:var(--hero-muted);font-size:1.06rem;margin:0 0 34px}
+.cta{display:inline-flex;align-items:center;gap:12px;background:var(--hero-ink);color:#2A1D22;padding:15px 28px;text-decoration:none;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;font-weight:500;transition:background .2s}
+.cta:hover,.cta:focus-visible{background:#F0C9CE}
+.stats{display:flex;gap:36px;margin:44px 0 0;padding:0;list-style:none;color:var(--hero-muted);font-size:.85rem}
+.stats b{display:block;font-family:var(--display);font-weight:400;font-size:2rem;color:var(--hero-ink);line-height:1.1}
+.collage{display:grid;grid-template-columns:1fr 1fr;gap:14px;min-width:0}
+.collage figure{margin:0;overflow:hidden;aspect-ratio:3/4;background:#3a2a2f}
+.collage img{width:100%;height:100%;object-fit:cover}
+.collage figure:nth-child(1){grid-row:span 2;aspect-ratio:auto}
+.collage figure:nth-child(2),.collage figure:nth-child(3){aspect-ratio:1/1}
+
+/* filter */
+.filters{display:flex;flex-wrap:wrap;gap:10px;padding-block:34px 6px}
+.chip{-webkit-appearance:none;appearance:none;min-height:44px;font:inherit;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;padding:11px 20px;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:999px;cursor:pointer;transition:all .2s}
+.chip:hover{border-color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:focus-visible,.card:focus-visible,.close:focus-visible,.cta:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* sections */
+.sec{padding-block:68px 8px}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px 56px;align-items:end;margin-bottom:34px;padding-bottom:26px;border-bottom:1px solid var(--line)}
+.sec-head h2{font-family:var(--display);font-weight:400;font-size:clamp(2rem,4.6vw,3.3rem);line-height:1.02;letter-spacing:-.015em;margin:0;text-wrap:balance}
+.sec-head h2 i{color:var(--accent)}
+.sec-head p{margin:0;color:var(--muted);max-width:52ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:34px 22px}
+.card{all:unset;box-sizing:border-box;display:block;cursor:zoom-in;min-width:0}
+.card .ph{position:relative;overflow:hidden;aspect-ratio:3/4;background:var(--line)}
+.card img.alt{position:absolute;inset:0;opacity:0;transition:opacity .5s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.card:focus-visible img.alt{opacity:1}
+@media (hover:hover){.card:hover img.alt{opacity:1}}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.card:focus-visible img{transform:scale(1.045)}
+@media (hover:hover){.card:hover img{transform:scale(1.045)}}
+.meta{padding-top:15px}
+.meta h3{font-family:var(--display);font-weight:500;font-size:1.28rem;line-height:1.2;margin:0 0 5px}
+.meta p{margin:0 0 12px;color:var(--muted);font-size:.92rem}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.tags li{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--bronze);border:1px solid var(--line);padding:4px 10px;border-radius:999px}
+.dots{display:flex;gap:6px;margin-top:12px}
+.dots span{width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.14)}
+
+/* values */
+.values{margin-top:84px;background:var(--surface);border-block:1px solid var(--line)}
+.values ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:34px;list-style:none;margin:0;padding-block:46px}
+.values h4{font-family:var(--display);font-weight:500;font-size:1.2rem;margin:0 0 6px}
+.values p{margin:0;color:var(--muted);font-size:.93rem}
+
+footer{padding-block:54px 60px;text-align:center}
+footer .logo{display:block;font-size:2.3rem;margin-bottom:8px}
+footer p{margin:0;color:var(--muted);font-size:.85rem;letter-spacing:.08em}
+
+/* lightbox */
+.lb{position:fixed;inset:0;height:100vh;height:100dvh;z-index:50;background:rgba(18,12,14,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:max(20px,env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) max(20px,env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px))}
+.lb img{cursor:pointer;max-width:100%;max-height:calc(100% - 80px);object-fit:contain;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.lb small{color:#C9B4B2;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase}
+.lb p{margin:0;color:#F6EBE4;font-family:var(--display);font-size:1.25rem;text-align:center}
+.close{min-height:44px;position:absolute;top:max(14px,env(safe-area-inset-top,0px));right:max(14px,env(safe-area-inset-right,0px));font:inherit;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#F6EBE4;background:transparent;border:1px solid rgba(246,235,228,.4);padding:10px 16px;cursor:pointer;border-radius:999px}
+
+@media (max-width:860px){
+  .hero-grid{grid-template-columns:1fr;gap:40px;padding-block:20px 56px}
+  .sec-head{grid-template-columns:1fr}
+  .nav ul{display:none}
+}
+@media (min-width:521px) and (max-width:860px){
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 16px}
+}
+@media (max-width:380px){
+  .chip{padding:10px 13px;font-size:.7rem;letter-spacing:.08em}
+  .stats{gap:16px}.stats b{font-size:1.6rem}
+  .cta{padding:14px 22px}
+  .tags li{font-size:.64rem;padding:3px 8px}
+}
+@media (max-width:520px){
+  .chip{padding:10px 16px;font-size:.74rem}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}
+  .meta h3{font-size:1.05rem}
+  .meta p{font-size:.84rem}
+  .stats{gap:22px}
+  .sec{padding-top:52px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card img{transition:none}}
+</style>
+
+
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <nav class="nav" aria-label="Menuja kryesore">
+      <a class="logo" href="#top">Aaccesories</a>
+      <ul>
+        <li><a href="#premium">Premium</a></li>
+        <li><a href="#ngjyra">Ngjyra</a></li>
+        <li><a href="#karikues">Powerbanka</a></li>
+        <li><a href="#teknologji">Teknologji</a></li>
+      </ul>
+    </nav>
+    <div class="hero-grid" id="top">
+      <div>
+        <p class="eyebrow">Katalogu i sezonit &middot; 2026</p>
+        <h1>Aksesorë që <em>përputhen</em> me ty.</h1>
+        <p class="lede">Fatrolla telefoni, powerbanka dhe teknologji e vogël për çdo ditë. E zgjedhur me kujdes, në ngjyra që duken po aq mirë sa funksionojnë.</p>
+        <a class="cta" href="#premium">Shiko koleksionin <span aria-hidden="true">&rarr;</span></a>
+        <ul class="stats">
+          <li><b>15</b>produkte</li>
+          <li><b>4</b>koleksione</li>
+          <li><b>30+</b>ngjyra</li>
+        </ul>
+      </div>
+      <div class="collage">
+        <figure><img src="img/case-silicone.jpg" alt="Fatrolla silikoni në tetë ngjyra" width="720" height="960"></figure>
+        <figure><img src="img/powerbank-weave.jpg" alt="Powerbank me tekstil të endur" width="720" height="960"></figure>
+        <figure><img src="img/case-glitter.jpg" alt="Fatrolla me shkëlqim" width="720" height="960"></figure>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="filters" role="group" aria-label="Filtro sipas kategorisë">
+      <button class="chip" type="button" data-f="all" aria-pressed="true">Të gjitha</button>
+      <button class="chip" type="button" data-f="premium" aria-pressed="false">Premium</button>
+      <button class="chip" type="button" data-f="ngjyra" aria-pressed="false">Silikon &amp; Ngjyra</button>
+      <button class="chip" type="button" data-f="karikues" aria-pressed="false">Powerbanka</button>
+      <button class="chip" type="button" data-f="teknologji" aria-pressed="false">Teknologji</button>
+    </div>
+
+    <section class="sec" id="premium" data-cat="premium" aria-labelledby="h-premium">
+      <div class="sec-head">
+        <h2 id="h-premium">Fatrolla <i>Premium</i></h2>
+        <p>Lëkurë me kokrriza të buta, modele me xhep për karta dhe detaje metalike. Për ata që duan që telefoni të duket si pjesë e veshjes.</p>
+      </div>
+      <div class="grid">
+        <button class="card" type="button" data-title="Fatrolla me model Y dhe xhep kartash"><div class="ph"><img src="img/case-chevron-wallet.jpg" alt="Katër fatrolla me model Y në blu, rozë, të bardhë dhe të zezë" loading="lazy" width="720" height="960"><img class="alt" src="img/case-chevron-wallet-detail.jpg" alt="" aria-hidden="true" loading="lazy" width="720" height="960"></div>
+          <div class="meta"><h3>Modeli Y me xhep kartash</h3><p>Tekstil i printuar me skaje lëkure dhe xhep të integruar.</p>
+          <ul class="tags"><li>Lëkurë</li><li>Xhep kartash</li></ul>
+          <div class="dots" aria-label="Ngjyrat: blu, rozë, e bardhë, e zezë"><span style="background:#1F2F6B"></span><span style="background:#EE8D8A"></span><span style="background:#E8E6E1"></span><span style="background:#2B2B2E"></span></div></div></button>
+        <button class="card" type="button" data-title="Fatrolla lëkure me logo të ngjeshur"><div class="ph"><img src="img/case-leather-emboss.jpg" alt="Katër fatrolla lëkure me logo të ngjeshur dhe xhep" loading="lazy" width="720" height="960"><img class="alt" src="img/case-leather-emboss-detail.jpg" alt="" aria-hidden="true" loading="lazy" width="720" height="960"></div>
+          <div class="meta"><h3>Lëkurë me monogram</h3><p>Monogram i ngjeshur në lëkurë të butë, me unazë metalike rreth kamerës.</p>
+          <ul class="tags"><li>Lëkurë</li><li>Unazë metalike</li></ul>
+          <div class="dots" aria-label="Ngjyrat: bezhë, rozë, blu e çelët, e zezë"><span style="background:#C2A98A"></span><span style="background:#E59AA2"></span><span style="background:#B7D3E6"></span><span style="background:#1E1E20"></span></div></div></button>
+        <button class="card" type="button" data-title="Fatrolla me zinxhir dhe xhep"><div class="ph"><img src="img/case-chain-wallet.jpg" alt="Dy fatrolla lëkure me zinxhir metalik dhe xhep me kapak" loading="lazy" width="720" height="960"><img class="alt" src="img/case-chain-wallet-detail.jpg" alt="" aria-hidden="true" loading="lazy" width="720" height="960"></div>
+          <div class="meta"><h3>Me zinxhir &amp; kapak</h3><p>Xhep me kapak dhe zinxhir të heqshëm, për ta mbajtur në shpatull.</p>
+          <ul class="tags"><li>Lëkurë</li><li>Zinxhir</li><li>Crossbody</li></ul>
+          <div class="dots" aria-label="Ngjyrat: e zezë, e bardhë"><span style="background:#1E1E20"></span><span style="background:#F1EFEA"></span></div></div></button>
+        <button class="card" type="button" data-title="Fatrolla monogram me varëse të artë"><div class="ph"><img src="img/case-monogram-charm.jpg" alt="Katër fatrolla me model monogram dhe varëse të artë" loading="lazy" width="720" height="960"><img class="alt" src="img/case-monogram-charm-detail.jpg" alt="" aria-hidden="true" loading="lazy" width="720" height="960"></div>
+          <div class="meta"><h3>Monogram me varëse</h3><p>Model i përsëritur me një varëse të artë në qendër dhe shkronja metalike.</p>
+          <ul class="tags"><li>Detaje ari</li><li>Kapak i fortë</li></ul>
+          <div class="dots" aria-label="Ngjyrat: lila, gri, kafe, argjend"><span style="background:#9C7CC0"></span><span style="background:#6E706F"></span><span style="background:#8B6A55"></span><span style="background:#D4D4D2"></span></div></div></button>
+        <button class="card" type="button" data-title="Fatrolla e rozë me vija"><div class="ph"><img src="img/case-ribbed.jpg" alt="Fatrolla rozë pudër me vija vertikale" loading="lazy" width="720" height="960"><img class="alt" src="img/case-ribbed-detail.jpg" alt="" aria-hidden="true" loading="lazy" width="720" height="960"></div>
+          <div class="meta"><h3>Vijat vertikale</h3><p>Sipërfaqe me brinjë, në rozë pudër. E lehtë, e fortë dhe e pastër në pamje.</p>
+          <ul class="tags"><li>Mat</li><li>Kokë e fortë</li></ul>
+          <div class="dots" aria-label="Ngjyra: rozë pudër"><span style="background:#E8B5BC"></span></div></div></button>
+      </div>
+    </section>
+
+    <section class="sec" id="ngjyra" data-cat="ngjyra" aria-labelledby="h-ngjyra">
+      <div class="sec-head">
+        <h2 id="h-ngjyra">Silikon &amp; <i>Ngjyra</i></h2>
+        <p>Nga e kuqja e ndezur te lavanda e çelët. Silikon i butë në prekje, model me ajrim dhe një linjë me shkëlqim për mbrëmje.</p>
+      </div>
+      <div class="grid">
+        <button class="card" type="button" data-title="Fatrolla silikoni në 8 ngjyra"><div class="ph"><img src="img/case-silicone.jpg" alt="Tetë fatrolla silikoni në ngjyra të ndryshme" loading="lazy" width="720" height="960"><img class="alt" src="img/case-silicone-detail.jpg" alt="" aria-hidden="true" loading="lazy" width="720" height="960"></div>
+          <div class="meta"><h3>Silikon klasik</h3><p>Brendësi me mikrofibër dhe skaje të ngritura që mbrojnë ekranin.</p>
+          <ul class="tags"><li>Silikon</li><li>8 ngjyra</li></ul>
+          <div class="dots" aria-label="Tetë ngjyra"><span style="background:#4A1F3F"></span><span style="background:#6D9BEA"></span><span style="background:#1C2B4D"></span><span style="background:#C9D3EE"></span><span style="background:#F7F7F5"></span><span style="background:#26406B"></span><span style="background:#E8452F"></span><span style="background:#F3B9C4"></span></div></div></button>
+        <button class="card" type="button" data-title="Fatrolla me ajrim"><div class="ph"><img src="img/case-airflow.jpg" alt="Tri fatrolla me sipërfaqe të perforuar në portokalli, gri dhe blu" loading="lazy" width="720" height="960"><img class="alt" src="img/case-airflow-detail.jpg" alt="" aria-hidden="true" loading="lazy" width="720" height="960"></div>
+          <div class="meta"><h3>Airflow</h3><p>Pllaka me mikroperforime që e mbajnë telefonin më të freskët gjatë lojës.</p>
+          <ul class="tags"><li>Perforuar</li><li>Kapje e sigurt</li></ul>
+          <div class="dots" aria-label="Ngjyrat: portokalli, gri, blu"><span style="background:#E0763F"></span><span style="background:#B9BDC2"></span><span style="background:#26397A"></span></div></div></button>
+        <button class="card" type="button" data-title="Fatrolla me shkëlqim"><div class="ph"><img src="img/case-glitter.jpg" alt="Katër fatrolla me shkëlqim në rozë ari, të zezë, blu nate dhe ar olive" loading="lazy" width="720" height="960"><img class="alt" src="img/case-glitter-detail.jpg" alt="" aria-hidden="true" loading="lazy" width="720" height="960"></div>
+          <div class="meta"><h3>Glitter Edition</h3><p>Shkëlqim i imët i mbyllur nën shtresë mbrojtëse, me pllakë të artë.</p>
+          <ul class="tags"><li>Shkëlqim</li><li>Pllakë ari</li></ul>
+          <div class="dots" aria-label="Ngjyrat: rozë ari, e zezë, blu nate, ar olive"><span style="background:#D9B3A2"></span><span style="background:#2B2B2E"></span><span style="background:#1E2347"></span><span style="background:#9C9660"></span></div></div></button>
+      </div>
+    </section>
+
+    <section class="sec" id="karikues" data-cat="karikues" aria-labelledby="h-karikues">
+      <div class="sec-head">
+        <h2 id="h-karikues">Powerbanka <i>Magnetike</i></h2>
+        <p>Magnetikë, të hollë dhe gati për çantën. Ngjiten pas telefonit dhe e karikojnë pa tela, kudo ku je.</p>
+      </div>
+      <div class="grid">
+        <button class="card" type="button" data-title="Powerbank magnetik me tekstil të endur"><div class="ph"><img src="img/powerbank-weave.jpg" alt="Dy powerbanka me sipërfaqe të endur, bronz dhe të zi, dhe një telefon me karikues të ngjitur" loading="lazy" width="720" height="960"><img class="alt" src="img/powerbank-weave-detail.jpg" alt="" aria-hidden="true" loading="lazy" width="720" height="960"></div>
+          <div class="meta"><h3>Weave MagSafe</h3><p>Pjesa e pasme e endur me skaje bronzi. Vjen me kabllo të gërshetuar.</p>
+          <ul class="tags"><li>Magnetik</li><li>USB-C</li></ul>
+          <div class="dots" aria-label="Ngjyrat: bronz, grafit"><span style="background:#B07A55"></span><span style="background:#3A3A3D"></span></div></div></button>
+        <button class="card" type="button" data-title="Powerbank magnetik i zi mat"><div class="ph"><img src="img/powerbank-black.jpg" alt="Dy powerbanka të zeza mat me unazë magnetike" loading="lazy" width="720" height="960"><img class="alt" src="img/powerbank-black-detail.jpg" alt="" aria-hidden="true" loading="lazy" width="720" height="960"></div>
+          <div class="meta"><h3>Slim Black</h3><p>Formë e hollë me unazë magnetike dhe katër pika që tregojnë baterinë.</p>
+          <ul class="tags"><li>Mat</li><li>Treguesi LED</li></ul>
+          <div class="dots" aria-label="Ngjyra: e zezë"><span style="background:#2E2E31"></span></div></div></button>
+        <button class="card" type="button" data-title="Powerbank magnetik i bardhë"><div class="ph"><img src="img/battery-white.jpg" alt="Powerbank magnetik i bardhë pranë një telefoni të bardhë" loading="lazy" width="720" height="960"><img class="alt" src="img/battery-white-detail.jpg" alt="" aria-hidden="true" loading="lazy" width="720" height="960"></div>
+          <div class="meta"><h3>Soft White</h3><p>Silikon i bardhë, i butë në prekje. Çiftohet bukur me telefonat e çelët.</p>
+          <ul class="tags"><li>Silikon</li><li>USB-C</li></ul>
+          <div class="dots" aria-label="Ngjyra: e bardhë"><span style="background:#F4F4F2"></span></div></div></button>
+      </div>
+    </section>
+
+    <section class="sec" id="teknologji" data-cat="teknologji" aria-labelledby="h-tek">
+      <div class="sec-head">
+        <h2 id="h-tek">Teknologji &amp; <i>Stil</i></h2>
+        <p>Ore smart, Airpods, ndriçim për video dhe një Dyson Styler. Gjërat që e bëjnë rutinën ditore më të lehtë.</p>
+      </div>
+      <div class="grid">
+        <button class="card" type="button" data-title="Ora smart në tri ngjyra"><div class="ph"><img src="img/smartwatch.jpg" alt="Tri ora smart në të zezë, gri dhe portokalli të çelët" loading="lazy" width="720" height="960"><img class="alt" src="img/smartwatch-detail.jpg" alt="" aria-hidden="true" loading="lazy" width="720" height="960"></div>
+          <div class="meta"><h3>Smartwatch</h3><p>Ekran i gjerë me orë të madhe dhe rripa silikoni të këmbyeshëm.</p>
+          <ul class="tags"><li>Ekran AMOLED</li><li>3 ngjyra</li></ul>
+          <div class="dots" aria-label="Ngjyrat: e zezë, gri, portokalli"><span style="background:#2B2B2E"></span><span style="background:#C9CCCF"></span><span style="background:#F1A88C"></span></div></div></button>
+        <button class="card" type="button" data-title="Airpods"><div class="ph"><img src="img/earbuds.jpg" alt="Airpods të bardha me kutinë e karikimit" loading="lazy" width="720" height="960"><img class="alt" src="img/earbuds-detail.jpg" alt="" aria-hidden="true" loading="lazy" width="720" height="960"></div>
+          <div class="meta"><h3>Airpods</h3><p>Kutia kompakte e karikimit dhe ndalesë e zhurmës për rrugë e punë.</p>
+          <ul class="tags"><li>Bluetooth</li><li>Kuti karikimi</li></ul></div></button>
+        <button class="card" type="button" data-title="Ring light me tre mbajtëse"><div class="ph"><img src="img/ringlight.jpg" alt="Ring light në trekëmbësh me tre mbajtëse telefoni" loading="lazy" width="720" height="960"><img class="alt" src="img/ringlight-detail.jpg" alt="" aria-hidden="true" loading="lazy" width="720" height="960"></div>
+          <div class="meta"><h3>Ring Light Studio</h3><p>Trekëmbësh i lartë me tre mbajtëse. Xhiron nga disa kënde njëkohësisht.</p>
+          <ul class="tags"><li>Trekëmbësh</li><li>3 telefona</li></ul></div></button>
+        <button class="card" type="button" data-title="Dyson Styler me 5 kokë"><div class="ph"><img src="img/hair-styler.jpg" alt="Dyson styler në gri e rozë ari me kokat e këmbyeshme" loading="lazy" width="720" height="960"><img class="alt" src="img/hair-styler-detail.jpg" alt="" aria-hidden="true" loading="lazy" width="720" height="960"></div>
+          <div class="meta"><h3>Dyson Styler</h3><p>Furça, cilindra dhe kokë për tharje. Një pajisje për kaçurrela dhe valë.</p>
+          <ul class="tags"><li>5 kokë</li><li>Rozë ari</li></ul></div></button>
+      </div>
+    </section>
+  </div>
+
+  <div class="values">
+    <div class="wrap">
+      <ul>
+        <li><h4>Zgjedhje e kuruar</h4><p>Çdo produkt zgjidhet për materialin, ngjyrën dhe si ndihet në dorë.</p></li>
+        <li><h4>Mbrojtje e vërtetë</h4><p>Skaje të ngritura dhe kapje e sigurt, pa e humbur pamjen.</p></li>
+        <li><h4>Gati për dhurata</h4><p>Aksesorë që duken mirë edhe të paketuar si dhuratë.</p></li>
+      </ul>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top">Aaccesories</a>
+    <p>Aksesorë për telefonin dhe stilin tënd &middot; &copy; 2026</p>
+  </div>
+</footer>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Pamje e zmadhuar">
+  <button class="close" type="button" id="lbx">Mbyll</button>
+  <img id="lbi" alt="">
+  <p id="lbt"></p>
+  <small id="lbh">Kliko foton për të parë detajin</small>
+</div>
+
+<script>
+(function(){
+  var chips=document.querySelectorAll('.chip'),secs=document.querySelectorAll('.sec');
+  chips.forEach(function(c){c.addEventListener('click',function(){
+    var f=c.getAttribute('data-f');
+    chips.forEach(function(x){x.setAttribute('aria-pressed',x===c?'true':'false')});
+    secs.forEach(function(s){s.hidden=!(f==='all'||s.getAttribute('data-cat')===f)});
+  })});
+  var lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbt=document.getElementById('lbt'),last=null;
+  function close(){lb.hidden=true;lbi.removeAttribute('src');if(last)last.focus()}
+  document.querySelectorAll('.card').forEach(function(c){c.addEventListener('click',function(){
+    var im=c.querySelector('img'),al=c.querySelector('img.alt');last=c;lbi.src=im.getAttribute('src');lbi.dataset.a=im.getAttribute('src');lbi.dataset.b=al?al.getAttribute('src'):'';lbi.alt=im.alt;lbt.textContent=c.getAttribute('data-title')||'';lb.hidden=false;document.getElementById('lbx').focus();
+  })});
+  lbi.addEventListener('click',function(){var b=lbi.dataset.b;if(!b)return;lbi.src=(lbi.getAttribute('src')===b)?lbi.dataset.a:b});
+  document.getElementById('lbx').addEventListener('click',close);
+  lb.addEventListener('click',function(e){if(e.target===lb)close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!lb.hidden)close()});
+})();
+</script>
+
+</body>
+</html>
